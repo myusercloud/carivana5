@@ -1,0 +1,321 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harrizon | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .parallax {
+            background-image: url('https://placehold.co/1920x1080/000000/FFFFFF?text=Background');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Skills progress bars */
+        .progress-bar-bg {
+            background-color: #333;
+            border-radius: 9999px;
+            height: 1rem;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background-color: #6366f1;
+            height: 100%;
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm shadow-md py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold text-indigo-600 dark:text-indigo-400">Lucas Harrizon</a>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#about" class="hover:text-indigo-500 transition-colors">About</a>
+                <a href="#projects" class="hover:text-indigo-500 transition-colors">Projects</a>
+                <a href="#blog" class="hover:text-indigo-500 transition-colors">Blog</a>
+                <a href="#resume" class="hover:text-indigo-500 transition-colors">Resume</a>
+                <a href="#contact" class="hover:text-indigo-500 transition-colors">Contact</a>
+                <a href="/admin/" class="hover:text-indigo-500 transition-colors">Admin</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg id="moon-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- About Me Section -->
+        <section id="about" class="py-20 md:py-32 min-h-screen flex items-center parallax">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center md:space-x-12 p-8 rounded-xl bg-white/70 dark:bg-gray-800/70 backdrop-blur-sm">
+                    <div class="mb-8 md:mb-0">
+                        <img src="https://placehold.co/200x200/6366f1/FFFFFF?text=Harry" alt="Professional Photo" class="rounded-full w-48 h-48 md:w-64 md:h-64 object-cover shadow-lg border-4 border-indigo-500">
+                    </div>
+                    <div class="text-center md:text-left flex-1">
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4">Hi, I'm Lucas Harrizon 👋</h1>
+                        <p class="text-lg mb-6">
+                            I'm a full-stack developer passionate about building intuitive and scalable web applications. My expertise lies in creating
+                            dynamic user interfaces and robust back-end systems using modern technologies like **Django**, 
+                            **Kotlin**, and **Jetpack Compose**. I love solving complex problems and contributing to open-source
+                            projects.
+                        </p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-2 text-sm text-gray-600 dark:text-gray-400">
+                            <span class="bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1">Web Development</span>
+                            <span class="bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1">Mobile Apps</span>
+                            <span class="bg-gray-200 dark:bg-gray-700 rounded-full px-3 py-1">Data Science</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 md:py-32">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">My Projects</h2>
+                
+                <!-- Project Filter -->
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="all">All</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="Django">Django</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="React">React</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="Kotlin">Kotlin</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {% for project in projects %}
+                    <div class="card p-6 rounded-lg shadow-md bg-white dark:bg-gray-800" data-tech="{{ project.tech_stack }}">
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}" class="w-full h-48 object-cover rounded-md mb-4">
+                        <h3 class="text-xl font-semibold mb-2">{{ project.title }}</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">{{ project.description }}</p>
+                        <p class="text-sm text-gray-500 mb-4"><strong>Tech Stack:</strong> {{ project.tech_stack }}</p>
+                        <div class="flex justify-between items-center">
+                            <a href="{{ project.github_url }}" target="_blank" class="text-indigo-500 hover:underline">GitHub</a>
+                            <a href="{{ project.demo_url }}" target="_blank" class="text-indigo-500 hover:underline">Live Demo</a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+            <section id="blog" class="py-20 md:py-32 bg-gray-200 dark:bg-gray-800">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Latest Blog Posts</h2>
+        
+        {% if posts.count == 0 %}
+        <p class="text-center text-lg text-gray-600 dark:text-gray-400">Content not available.</p>
+        {% else %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for post in posts %}
+            <a href="{% url 'blog_detail' post.pk %}" class="card block p-6 rounded-lg shadow-md bg-white dark:bg-gray-900 hover:shadow-xl transition-shadow">
+                <h3 class="text-xl font-semibold mb-2">{{ post.title }}</h3>
+                <p class="text-gray-600 dark:text-gray-400">{{ post.content|truncatewords:20 }}</p>
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+
+        <!-- Resume & Skills Section -->
+        <section id="resume" class="py-20 md:py-32">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">My Resume & Skills</h2>
+                    <a href="#" class="inline-block px-6 py-3 rounded-full bg-indigo-500 text-white font-semibold hover:bg-indigo-600 transition-colors">Download PDF</a>
+                </div>
+
+                <!-- Skills & Technologies Section -->
+                <div id="skills" class="mb-12">
+                    <h3 class="text-2xl font-bold text-center mb-6">Skills & Technologies</h3>
+                    <div class="max-w-3xl mx-auto space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-24 text-right text-sm">Django</span>
+                            <div class="flex-1 progress-bar-bg">
+                                <div class="progress-bar w-[95%]"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-24 text-right text-sm">React</span>
+                            <div class="flex-1 progress-bar-bg">
+                                <div class="progress-bar w-[85%]"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-24 text-right text-sm">Kotlin</span>
+                            <div class="flex-1 progress-bar-bg">
+                                <div class="progress-bar w-[90%]"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <span class="w-24 text-right text-sm">Jetpack Compose</span>
+                            <div class="flex-1 progress-bar-bg">
+                                <div class="progress-bar w-[80%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience & Education Section -->
+                <section id="experience" class="mb-12">
+                    <h3 class="text-2xl font-bold text-center mb-6">Experience & Education</h3>
+                    <div class="max-w-3xl mx-auto space-y-8">
+                        <div>
+                            <h4 class="text-xl font-semibold">Software Engineer at TechCorp</h4>
+                            <p class="text-gray-600 dark:text-gray-400">Jan 2020 - Present</p>
+                            <p class="mt-2">Working on full-stack development using Django and React.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold">B.Sc. in Computer Science</h4>
+                            <p class="text-gray-600 dark:text-gray-400">University of Technology, 2016 - 2020</p>
+                            <p class="mt-2">Graduated with honors, focusing on software engineering and web development.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact" class="py-20 md:py-32 bg-gray-200 dark:bg-gray-800">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Get In Touch</h2>
+                <form class="max-w-xl mx-auto p-8 rounded-lg shadow-lg bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700">
+                    <div class="mb-6">
+                        <label for="name" class="block text-sm font-medium mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="w-full p-3 rounded-md bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="mb-6">
+                        <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full p-3 rounded-md bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                        <textarea id="message" name="message" rows="5" class="w-full p-3 rounded-md bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 rounded-md bg-indigo-500 text-white font-semibold hover:bg-indigo-600 transition-colors">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-white dark:bg-gray-800 text-center">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://github.com/devroute" target="_blank" class="text-gray-500 hover:text-indigo-500 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.11.82-.26.82-.577v-2.007c-3.342.727-4.045-1.614-4.045-1.614-.547-1.387-1.336-1.756-1.336-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.838 1.238 1.838 1.238 1.07 1.83 2.805 1.3 3.486 1.05.109-.81.417-1.3.75-1.597-2.665-.3-5.465-1.33-5.465-5.93 0-1.31.465-2.38 1.23-3.22-.122-.3-.53-1.52.12-3.176 0 0 1.002-.322 3.284 1.23.955-.265 1.97-.4 3-.404 1.03.004 2.045.139 3 .404 2.28-1.552 3.282-1.23 3.282-1.23.65 1.656.24 2.876.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.625-5.475 5.92.42.36.81 1.085.81 2.19v3.25c0 .32.22.69.82.577C20.562 21.8 24 17.302 24 12 24 5.373 18.627 0 12 0z"/></svg>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-indigo-500 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 5.82a7.653 7.653 0 0 1-2.2.6C20.55 5.56 21.86 4.3 22.46 2.8c-1.22.72-2.58 1.24-4.02 1.52C17.2 2.76 15.65 2 13.98 2c-3.12 0-5.65 2.53-5.65 5.65 0 .44.05.87.14 1.28C5.16 9.61 2.72 8.35 1.13 6.1c-.48.83-.75 1.79-.75 2.82 0 1.96 1 3.69 2.53 4.71-.93-.03-1.8-.29-2.56-.7v.07c0 2.74 1.95 5.02 4.54 5.54-.48.13-.98.2-1.5.2-.37 0-.74-.04-1.09-.1.72 2.25 2.82 3.9 5.3 3.94-1.92 1.5-4.34 2.4-6.98 2.4-0.45 0-0.9-.03-1.34-.08C2.56 21.6 5.32 22 8.24 22c9.89 0 15.29-8.19 15.29-15.29 0-.23-.01-.45-.02-.68A10.97 10.97 0 0 0 22 5.82z"/></svg>
+                </a>
+                <a href="https://linkedin.com/in/devroute" target="_blank" class="text-gray-500 hover:text-indigo-500 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 22.8h4.5v-13h-4.5v13zm15.7-13c-2.3 0-3.6 1.4-4.4 2.6v-2.6h-4.4v13h4.5v-7.3c0-2.2 1.2-3.2 2.7-3.2 1.5 0 2.2 1.1 2.2 3.2v7.3h4.5v-7.9c0-4.6-2.5-6.5-6.8-6.5zM5 7c1.4 0 2.5-1.1 2.5-2.5S6.4 2 5 2 2.5 3.1 2.5 4.5 3.6 7 5 7z"/></svg>
+                </a>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-400">&copy; 2023 devroute. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Parallax Scroll Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const parallax = document.querySelector('.parallax');
+            if (parallax) {
+                parallax.style.backgroundPositionY = `${-scrolled * 0.5}px`;
+            }
+        });
+
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const html = document.documentElement;
+
+        // Function to update the theme and icon
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                html.classList.remove('light');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                html.classList.add('light');
+                html.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+            localStorage.setItem('theme', theme);
+        }
+
+        // Set initial theme based on localStorage or system preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else if (prefersDark) {
+            applyTheme('dark');
+        } else {
+            applyTheme('light');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = html.classList.contains('dark');
+            applyTheme(isDark ? 'light' : 'dark');
+        });
+
+        // Project Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('#projects-grid .card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tech = button.getAttribute('data-tech');
+                
+                // Reset button styles
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-indigo-500', 'text-white');
+                });
+                
+                // Style clicked button
+                button.classList.add('bg-indigo-500', 'text-white');
+
+                projectCards.forEach(card => {
+                    const cardTech = card.getAttribute('data-tech');
+                    if (tech === 'all' || (cardTech && cardTech.includes(tech))) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Initial styling for "All" button
+        document.querySelector('.filter-btn[data-tech="all"]').click();
+    </script>
+
+</body>
+</html>

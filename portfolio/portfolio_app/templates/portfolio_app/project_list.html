@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | My Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .dark body {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        .light body {
+            background-color: #f0f0f0;
+            color: #121212;
+        }
+
+        .dark .card {
+            background-color: #1e1e1e;
+        }
+
+        .light .card {
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-gray-800 bg-opacity-90 backdrop-blur-sm shadow-md py-4">
+        <nav class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-indigo-600 dark:text-indigo-400">@devroute</a>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#" class="hover:text-indigo-500 transition-colors">Home</a>
+                <a href="#" class="text-indigo-600 dark:text-indigo-400 font-bold">Projects</a>
+                <a href="#" class="hover:text-indigo-500 transition-colors">Blog</a>
+                <a href="#" class="hover:text-indigo-500 transition-colors">Contact</a>
+            </div>
+            <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                <svg id="sun-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                <svg id="moon-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main class="py-20 md:py-32">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-bold text-center mb-4">My Projects</h1>
+            <p class="text-lg text-center text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-12">
+                A collection of my work, from full-stack applications to mobile projects. Each project showcases my skills in problem-solving and modern development practices.
+            </p>
+            
+            <!-- Project Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="all">All</button>
+                <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="Django">Django</button>
+                <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="React">React</button>
+                <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="Kotlin">Kotlin</button>
+                <button class="filter-btn px-6 py-2 rounded-full border-2 border-indigo-500 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors" data-tech="JavaScript">JavaScript</button>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <ul>
+                {% for project in projects %}
+                     <li>
+            <h2>{{ project.title }}</h2>
+            <p>{{ project.description }}</p>
+            <p>Tech Stack: {{ project.tech_stack }}</p>
+            <a href="{{ project.github_url }}" target="_blank">GitHub</a>
+            <a href="{{ project.demo_url }}" target="_blank">Demo</a>
+        </li>
+    {% endfor %}
+</ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-gray-100 dark:bg-gray-900 text-center">
+        <div class="container mx-auto px-4">
+            <p class="text-sm text-gray-500 dark:text-gray-400">&copy; 2023 devroute. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dark/Light Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+        const html = document.documentElement;
+
+        // Set initial theme based on localStorage or system preference
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            html.classList.add(currentTheme);
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.classList.add('dark');
+        } else {
+            html.classList.add('light');
+        }
+        
+        // Update icon visibility on initial load
+        function updateIconVisibility() {
+            if (html.classList.contains('dark')) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+        updateIconVisibility();
+
+        themeToggle.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+            updateIconVisibility();
+        });
+
+        // Project Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('#projects-grid .card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tech = button.getAttribute('data-tech');
+                
+                // Reset button styles
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('bg-indigo-500', 'text-white');
+                    btn.classList.add('text-indigo-500', 'hover:bg-indigo-500', 'hover:text-white');
+                });
+                
+                // Style clicked button
+                button.classList.add('bg-indigo-500', 'text-white');
+                button.classList.remove('text-indigo-500', 'hover:bg-indigo-500', 'hover:text-white');
+
+                projectCards.forEach(card => {
+                    const cardTech = card.getAttribute('data-tech');
+                    if (tech === 'all' || cardTech.includes(tech)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Initial styling for "All" button
+        document.querySelector('.filter-btn[data-tech="all"]').click();
+    </script>
+</body>
+</html>
